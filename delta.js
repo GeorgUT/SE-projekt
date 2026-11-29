@@ -216,7 +216,7 @@ const paths = [
     {380: [376, 384, 3087, 3096]},
     {381: [373, 3095]},
     {382: [378, 385, 3046]},
-    {383: [379, 386, 387, 3033]},
+    {383: [379, 386, 387, 3033, 3037]},
     {384: [377, 380, 3091]},
     {385: [382, 388, 3045, 3047]},
     {386: [383, 3034]},
@@ -261,6 +261,7 @@ const paths = [
     {3032: [379]},
     {3033: [383]},
     {3034: [386]},
+    {3037: [383]},
     {3038: [387]},
     {3039: [391]},
     {3040: [391]},
@@ -1226,7 +1227,7 @@ const shortCuts = [
     {"erik jaaniso": [3096]},
     {"erik-jürgen määrits": [4090]},
     {"erki külaots": [3070]},
-    {"erkki laaneots": [3037]},
+    {"erkki laaneoks": [3037]},
     {"eva liias": [4036]},
     {"eve parts": [4039]},
     {"eveli kriisa": [4006]},
@@ -1622,13 +1623,8 @@ function findPath(startPoint, destination) {
     const path = [];
 
     // Rekursioon
-    // Kui ei leia, väljastame errori
-    if (!search(startPoint, destination, path, new Set([startPoint]))) {
-        console.log("Ruumi ei leitud!");
-    }
-
-    // Kui leiame, värvime algus ja lõpp-punkti
-    else {
+    // Kui leiame teekonna, teeme vastava värvimise
+    if (search(startPoint, destination, path, new Set([startPoint]))) {
         document.getElementById(`mark${destination}`).classList.add("active");
         document.getElementById(`mark${destination}`).style.backgroundColor = "rgb(0, 255, 127)";
         document.getElementById(`mark${startPoint}`).classList.add("active");
@@ -1735,11 +1731,17 @@ function calculate() {
 
             resetActive();
 
-            // Kui sisend on number
-            if (wish > 100 && (start > 100 || start == 100)) {
+            // Kui sisenddid on sobivad
+            if (wish > 1000 && (start > 1000 || start == 100)) {
                 currentFloor = Number(wish) - (Number(wish) % 1000);
                 currentFloor = currentFloor === 0 ? 1 : currentFloor / 1000;
                 pathToShow = findPath(start, wish);
+                updateFloor();
+                updatePoints();
+            }
+            // Kui ei sobi
+            else {
+                pathToShow = [];
                 updateFloor();
                 updatePoints();
             }
@@ -1837,30 +1839,14 @@ function resetActive() {
 
 // Lülitame sisse vajalikud otspunktid, et näidataks teekonda ühe korruse raames
 function updatePoints() {
-    firstFloorRooms.forEach((element) => {
-        element.style.display = currentFloor === 1 ? "block" : "none";
-    });
-    firstFloorCheckpoints.forEach((element) => {
-        element.style.display = currentFloor === 1 ? "block" : "none";
-    });
-    secondFloorRooms.forEach((element) => {
-        element.style.display = currentFloor === 2 ? "block" : "none";
-    });
-    secondFloorCheckpoints.forEach((element) => {
-        element.style.display = currentFloor === 2 ? "block" : "none";
-    });
-    thirdFloorRooms.forEach((element) => {
-        element.style.display = currentFloor === 3 ? "block" : "none";
-    });
-    thirdFloorCheckpoints.forEach((element) => {
-        element.style.display = currentFloor === 3 ? "block" : "none";
-    });
-    fourthFloorRooms.forEach((element) => {
-        element.style.display = currentFloor === 4 ? "block" : "none";
-    });
-    fourthFloorCheckpoints.forEach((element) => {
-        element.style.display = currentFloor === 4 ? "block" : "none";
-    });
+    firstFloorRooms.forEach((element) => element.style.display = currentFloor === 1 ? "block" : "none");
+    firstFloorCheckpoints.forEach((element) => element.style.display = currentFloor === 1 ? "block" : "none");
+    secondFloorRooms.forEach((element) => element.style.display = currentFloor === 2 ? "block" : "none");
+    secondFloorCheckpoints.forEach((element) => element.style.display = currentFloor === 2 ? "block" : "none");
+    thirdFloorRooms.forEach((element) => element.style.display = currentFloor === 3 ? "block" : "none");
+    thirdFloorCheckpoints.forEach((element) => element.style.display = currentFloor === 3 ? "block" : "none");
+    fourthFloorRooms.forEach((element) => element.style.display = currentFloor === 4 ? "block" : "none");
+    fourthFloorCheckpoints.forEach((element) => element.style.display = currentFloor === 4 ? "block" : "none");
 }
 
 
