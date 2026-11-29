@@ -13,7 +13,7 @@ body {
     flex-direction: column;
     overflow: hidden;
     align-items: center;
-    background-color: #051471ce;
+    background-color: #8990bdce;
     position: relative;
 }
 
@@ -30,6 +30,7 @@ input {
     width: 50svw;
     height: 7svh;
     border-radius: 0.8rem;
+    opacity: 0.55;
     font-size: 1.45rem;
     font-weight: 700;
     text-align: center;
@@ -120,7 +121,7 @@ main img {
     position: absolute;
     z-index: 2;
     transform: translate(-50%, -50%);
-    opacity: 0;
+    opacity: 1;
     z-index: 2;
 }
 
@@ -142,7 +143,7 @@ main img {
     background-color: #de1717;
     position: absolute;
     transform: translate(-50%, -50%);
-    opacity: 0;
+    opacity: 1;
 }
 /*
 .kram[hidden] {
