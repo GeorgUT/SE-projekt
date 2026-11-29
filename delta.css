@@ -1,19 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Trykker&display=swap');
-
-html {
-    font-family: 'Trykker', monospace, serif;
-}
-
 body {
     margin: 0 4px;
-    padding: 0;
     min-height: 100svh;
     width: calc(100svw - 8px);
     display: flex;
     flex-direction: column;
     overflow: hidden;
     align-items: center;
-    background-color: #8990bdce;
     position: relative;
 }
 
@@ -23,11 +15,33 @@ header {
     display: flex;
     flex-direction: row;
     align-items: center;
+    justify-content: space-between;
+}
+
+.headerspan, header h1 {
+    display: flex;
+    align-items: center;
     justify-content: center;
+    margin: 0;
+    height: 10svh;
+}
+
+.map-guide-link, .landing-page-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 10svh;
+    font-size: 1rem;
+    padding: 0 8px;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+header h1 {
+    font-size: 2.5rem;
 }
 
 input {
-    width: 50svw;
+    width: 30svw;
     height: 7svh;
     border-radius: 0.8rem;
     opacity: 0.55;
@@ -71,10 +85,10 @@ main img {
 
 .floor-option {
     position: absolute;
-    height: 72px;
-    width: 216px;
+    height: 2.5rem;
+    width: 10rem;
     background-color: #4242423a;
-    top: 85%;
+    bottom: 5%;
     right: 5%;
     display: flex;
     flex-direction: row;
@@ -82,28 +96,50 @@ main img {
 }
 
 .floor {
-    width: 72px;
+    width: 2.5rem;
     height: 100%;
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    font-size: 64px;
     color: rgb(239, 237, 237);
+}
+
+.insert {
+    position: absolute;
+    bottom: 12.5%;
+    right: 5%;
+    height: 5rem;
+    width: 10rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+input {
+    width: 100%;
+    height: 50%;
+    border-radius: 0.8rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-align: center;
+    border: none;
+    
 }
 
 .floor-button {
     height: 100%;
-    width: 72px;
+    width: 2.5rem;
     background: transparent;
     border: none;
-    font-size: 64px;
+    font-size: 2rem;
     font-weight: 700;
     color: rgba(245, 245, 245, 0.242);
 }
 
 .floor-button:hover {
     background-color: #a3a4a4a0;
+    cursor: pointer;
 }
 
 
@@ -123,6 +159,7 @@ main img {
     transform: translate(-50%, -50%);
     opacity: 1;
     z-index: 2;
+    user-select: none;
 }
 
 .active {
@@ -143,33 +180,19 @@ main img {
     background-color: #de1717;
     position: absolute;
     transform: translate(-50%, -50%);
-    opacity: 1;
-}
-/*
-.kram[hidden] {
-    display: none;
     opacity: 0;
+    user-select: none;
 }
-
-.mark[hidden] {
-    display: none;
-    opacity: 0;
-}
-
-@starting-style {
-    .mark:not([hidden]) {
-        opacity: 0;
-    }
-    .kram:not([hidden]) {
-        opacity: 0;
-    }
-}
-*/
 
 /* Trepikojad */
-#mark500 {top: 9.5%;left: 25%;}
+#mark500 {top: 10.5%;left: 24%;}
 #mark501 {top: 10.25%; left: 72.5%}
-
+#mark502 {top: 9.5%;left: 25%;}
+#mark503 {top: 10.25%; left: 72.5%}
+#mark504 {top: 9.5%;left: 25%;}
+#mark505 {top: 10.25%; left: 72.5%}
+#mark506 {top: 9.5%;left: 25%;}
+#mark507 {top: 10.25%; left: 72.5%}
 
 /* Esimese korruse ruumid */
 #mark1004 {top: 7.4%;left: 34.5%;}
@@ -195,7 +218,7 @@ main img {
 #mark1040 {top: 5%;left: 10.5%;}
 
 /* Esimese korruse checkpointid */
-#mark100 {top: 8%;left: 19.55%;}
+#mark100 {top: 9.5%;left: 19.55%;}
 #mark101 {top: 16%;left: 19.55%}
 #mark102 {top: 6%;left: 28%}
 #mark103 {top: 26%;left: 19.55%}
@@ -223,6 +246,7 @@ main img {
 #mark125 {top: 18.25%;left: 74%}
 #mark126 {top: 7.5%;left: 10.5%}
 #mark127 {top: 10.25%;left: 74.25%}
+#mark128 {top: 3%; left: 68.5%}
 
 /* Teise korruse ruumid */
 #mark2002 {top: 7%;left: 18.5%;}
