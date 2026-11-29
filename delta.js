@@ -7,7 +7,7 @@ const paths = [
     {103: [101, 105, 106, 107, 108]},
     {104: [102, 109, 1004]},
     {105: [103, 106, 1037]},
-    {106: [103, 105, 107]},
+    {106: [103, 105, 107, 508]},
     {107: [103, 106, 110, 1024]},
     {108: [103, 111, 1022]},
     {109: [104, 112, 1005]},
@@ -90,6 +90,7 @@ const paths = [
     {233: [230, 234, 2011]},
     {234: [233, 2012]},
     {235: [227, 230, 503]},
+    {236: [214, 216, 217, 509]},
 
     {2002: [205]},
     {2003: [209]},
@@ -550,7 +551,9 @@ const paths = [
     {504: [300, 502, 506]},
     {505: [394, 503, 507]},
     {506: [400, 504]},
-    {507: [483, 505]}
+    {507: [483, 505]},
+    {508: [106, 509]},
+    {509: [236, 508]},
 ];
 
 // Iga korruse ruumid ja checkpointid (kaardil)
@@ -609,7 +612,8 @@ const firstFloorCheckpoints = [
     document.getElementById("mark127"),
     document.getElementById("mark128"),
     document.getElementById("mark500"),
-    document.getElementById("mark501")
+    document.getElementById("mark501"),
+    document.getElementById("mark508")
 ];
 
 const secondFloorRooms = [
@@ -690,8 +694,10 @@ const secondFloorCheckpoints = [
     document.getElementById("mark233"),
     document.getElementById("mark234"),
     document.getElementById("mark235"),
+    document.getElementById("mark236"),
     document.getElementById("mark502"),
-    document.getElementById("mark503")
+    document.getElementById("mark503"),
+    document.getElementById("mark509")
 ];
 
 const thirdFloorRooms = [
